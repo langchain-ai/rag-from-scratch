@@ -1,0 +1,228 @@
+[
+  {
+    "id": 1,
+    "category": "Economic Strategy & Targets",
+    "question": "What are the GDP and job creation targets of Morocco AI 2030 roadmap?",
+    "expected_facts": ["100 billion", "50,000", "200,000", "dirhams"],
+    "expected_sources": ["Morocco Moves AI Strategy Into Implementation, Targets MAD 100 Bln in GDP Value by 2030 _ Maroc.ma.pdf"],
+    "is_unanswerable": false,
+    "reference_answer": "By 2030, Morocco's AI roadmap aims to generate 100 billion dirhams ($10 billion) in added value for GDP, create 50,000 direct and indirect jobs, and train and certify 200,000 AI talents."
+  },
+  {
+    "id": 2,
+    "category": "Economic Strategy & Targets",
+    "question": "What is the official brand name of Morocco's national AI roadmap presented by the Ministry of Digital Transition?",
+    "expected_facts": ["AI Made in Morocco", "Morocco AI 2030"],
+    "expected_sources": ["Morocco Moves AI Strategy Into Implementation, Targets MAD 100 Bln in GDP Value by 2030 _ Maroc.ma.pdf"],
+    "is_unanswerable": false,
+    "reference_answer": "The national AI roadmap is officially referred to as 'AI Made in Morocco' or 'Morocco AI 2030'."
+  },
+  {
+    "id": 3,
+    "category": "Economic Strategy & Targets",
+    "question": "Who is the Minister Delegate to the Head of Government in charge of Digital Transition and Administration Reform presenting the AI roadmap in 2026?",
+    "expected_facts": ["Amal El Fallah Seghrouchni"],
+    "expected_sources": ["AI reform.pdf", "Roadmap.pdf", "Morocco Moves AI Strategy Into Implementation, Targets MAD 100 Bln in GDP Value by 2030 _ Maroc.ma.pdf"],
+    "is_unanswerable": false,
+    "reference_answer": "Ms. Amal El Fallah Seghrouchni is the Minister Delegate to the Head of Government in charge of Digital Transition and Administration Reform."
+  },
+  {
+    "id": 4,
+    "category": "Economic Strategy & Targets",
+    "question": "What are the investment and economic priorities set out in His Majesty King Mohammed VI's High Royal Guidelines for digital transformation?",
+    "expected_facts": ["investment", "productive", "jobs", "youth"],
+    "expected_sources": ["Investments.pdf", "Morocco Moves AI Strategy Into Implementation, Targets MAD 100 Bln in GDP Value by 2030 _ Maroc.ma.pdf"],
+    "is_unanswerable": false,
+    "reference_answer": "The Royal Guidelines prioritize promoting productive investment, supporting high value-added sectors, and fostering youth employment through digital modern technologies."
+  },
+  {
+    "id": 5,
+    "category": "Economic Strategy & Targets",
+    "question": "How many AI talents does Morocco plan to train and certify under the Morocco AI 2030 roadmap?",
+    "expected_facts": ["200,000", "childhood"],
+    "expected_sources": ["Morocco Moves AI Strategy Into Implementation, Targets MAD 100 Bln in GDP Value by 2030 _ Maroc.ma.pdf"],
+    "is_unanswerable": false,
+    "reference_answer": "Morocco plans to train and certify 200,000 AI talents, with AI education designed to start from childhood."
+  },
+  {
+    "id": 6,
+    "category": "Data Privacy & Legal Framework",
+    "question": "What does Moroccan Law No. 09-08 regulate?",
+    "expected_facts": ["personal data", "protection", "individuals"],
+    "expected_sources": ["Loi-09-08-Fr.pdf", "1017-Article Text-3470-1-10-20240709.pdf"],
+    "is_unanswerable": false,
+    "reference_answer": "Law No. 09-08 regulates the protection of individuals with regard to the processing of personal data."
+  },
+  {
+    "id": 7,
+    "category": "Data Privacy & Legal Framework",
+    "question": "What is the official regulatory authority created under Law No. 09-08 to oversee personal data protection in Morocco?",
+    "expected_facts": ["CNDP", "Commission Nationale"],
+    "expected_sources": ["Loi-09-08-Fr.pdf", "1017-Article Text-3470-1-10-20240709.pdf"],
+    "is_unanswerable": false,
+    "reference_answer": "The CNDP (Commission Nationale de contrôle de la protection des Données à caractère Personnel) is the national supervisory authority established under Law 09-08."
+  },
+  {
+    "id": 8,
+    "category": "Data Privacy & Legal Framework",
+    "question": "Under Law No. 09-08, what prior formal step must a data controller take before processing personal data?",
+    "expected_facts": ["declaration", "authorization", "CNDP"],
+    "expected_sources": ["Loi-09-08-Fr.pdf", "1017-Article Text-3470-1-10-20240709.pdf"],
+    "is_unanswerable": false,
+    "reference_answer": "Data controllers must submit a prior notification (déclaration préalable) or obtain prior authorization from the CNDP before processing."
+  },
+  {
+    "id": 9,
+    "category": "Data Privacy & Legal Framework",
+    "question": "What are the primary rights granted to data subjects under Moroccan Law 09-08?",
+    "expected_facts": ["access", "rectification", "opposition"],
+    "expected_sources": ["Loi-09-08-Fr.pdf", "1017-Article Text-3470-1-10-20240709.pdf"],
+    "is_unanswerable": false,
+    "reference_answer": "Data subjects hold the right to information, right of access, right to rectification, and right to object to the processing of their personal data."
+  },
+  {
+    "id": 10,
+    "category": "Data Privacy & Legal Framework",
+    "question": "What is the Royal Decree (Dahir) number and date that promulgated Law No. 09-08?",
+    "expected_facts": ["1-09-15", "18 février 2009", "1430"],
+    "expected_sources": ["Loi-09-08-Fr.pdf"],
+    "is_unanswerable": false,
+    "reference_answer": "Law No. 09-08 was promulgated by Dahir n° 1-09-15 of 22 Safar 1430 (February 18, 2009)."
+  },
+  {
+    "id": 11,
+    "category": "Cybersecurity Legislation & Governance",
+    "question": "What is the primary scope and objective of Moroccan Cybersecurity Law No. 05-20?",
+    "expected_facts": ["cybersecurity", "information systems", "vital", "infrastructure"],
+    "expected_sources": ["loi_05-20_cybersecurite_fr.pdf", "1017-Article Text-3470-1-10-20240709.pdf"],
+    "is_unanswerable": false,
+    "reference_answer": "Law No. 05-20 sets safety and security rules for state information systems, local authorities, public establishments, and operators of vital national infrastructure."
+  },
+  {
+    "id": 12,
+    "category": "Cybersecurity Legislation & Governance",
+    "question": "What national authority is designated under Moroccan legislation to govern and coordinate national cybersecurity?",
+    "expected_facts": ["DGSSI", "Direction Générale"],
+    "expected_sources": ["loi_05-20_cybersecurite_fr.pdf", "Stratégie Nationale de Cybersécurité 2030.pdf", "1017-Article Text-3470-1-10-20240709.pdf"],
+    "is_unanswerable": false,
+    "reference_answer": "The DGSSI (Direction Générale de la Sécurité des Systèmes d'Information) under the National Defense Administration is the national cybersecurity authority."
+  },
+  {
+    "id": 13,
+    "category": "Cybersecurity Legislation & Governance",
+    "question": "What obligations do telecom operators and digital providers have when a major security incident occurs under Law 05-20?",
+    "expected_facts": ["notify", "incident", "authority", "DGSSI"],
+    "expected_sources": ["loi_05-20_cybersecurite_fr.pdf"],
+    "is_unanswerable": false,
+    "reference_answer": "Operators must immediately notify the national cybersecurity authority of any cyber incidents, vulnerabilities, or attacks affecting their systems."
+  },
+  {
+    "id": 14,
+    "category": "Cybersecurity Legislation & Governance",
+    "question": "What are the strategic pillars of the National Cybersecurity Strategy 2030 in Morocco?",
+    "expected_facts": ["governance", "resilience", "trust", "skills"],
+    "expected_sources": ["Stratégie Nationale de Cybersécurité 2030.pdf"],
+    "is_unanswerable": false,
+    "reference_answer": "The National Cybersecurity Strategy 2030 focuses on strengthening cyber governance, securing critical digital infrastructure, enhancing digital trust, and building national cyber defense talent."
+  },
+  {
+    "id": 15,
+    "category": "Cybersecurity Legislation & Governance",
+    "question": "What Dahir number promulgated Law No. 05-20 relating to cybersecurity?",
+    "expected_facts": ["1-20-69", "25 juillet 2020"],
+    "expected_sources": ["loi_05-20_cybersecurite_fr.pdf"],
+    "is_unanswerable": false,
+    "reference_answer": "Law No. 05-20 was promulgated by Dahir n° 1-20-69 of 4 Hija 1441 (July 25, 2020)."
+  },
+  {
+    "id": 16,
+    "category": "Scientific Research & Applied AI",
+    "question": "What is the Al-Khwarizmi program in Morocco and what is its budget?",
+    "expected_facts": ["50 million", "Dirhams", "research", "projects"],
+    "expected_sources": ["Al-Khwarizmi Program.pdf", "AIReadinessAssessmentMorocco_Report_23-03-24.pdf"],
+    "is_unanswerable": false,
+    "reference_answer": "The Al-Khwarizmi program is a national initiative promoting applied research projects in artificial intelligence with a budget of 50 million Dirhams."
+  },
+  {
+    "id": 17,
+    "category": "Scientific Research & Applied AI",
+    "question": "Which Moroccan ministries and agencies partnered to launch the Al-Khwarizmi AI research program?",
+    "expected_facts": ["CNRST", "ADD", "MENFPESRS", "Education"],
+    "expected_sources": ["Al-Khwarizmi Program.pdf"],
+    "is_unanswerable": false,
+    "reference_answer": "Partners include MENFPESRS (Ministry of National Education), MICEVN (Ministry of Industry and Digital Economy), ADD (Digital Development Agency), and CNRST."
+  },
+  {
+    "id": 18,
+    "category": "Scientific Research & Applied AI",
+    "question": "What is the AI Movement center at Mohammed VI Polytechnic University (UM6P) and what UNESCO designation does it hold?",
+    "expected_facts": ["UNESCO", "Category 2", "UM6P", "Ai Movement"],
+    "expected_sources": ["Category 2 Institues and Centres, Part II_ Designation of the Moroccan International Centre for Artificial Intelligence (Ai Movement) as a centre under the auspices of UNESCO (category 2) - UNESCO Digital Library.pdf", "AI in Morocco.pdf"],
+    "is_unanswerable": false,
+    "reference_answer": "Ai Movement at UM6P is the Moroccan International Centre for Artificial Intelligence, officially designated as a UNESCO Category 2 Centre."
+  },
+  {
+    "id": 19,
+    "category": "Scientific Research & Applied AI",
+    "question": "What partnerships or datacenter initiatives did American company Nvidia announce in Morocco?",
+    "expected_facts": ["Nvidia", "datacenter", "infrastructure"],
+    "expected_sources": ["NVIDIA Datacenters.pdf"],
+    "is_unanswerable": false,
+    "reference_answer": "Nvidia confirmed projects supporting AI computing infrastructure and datacenter development in Morocco."
+  },
+  {
+    "id": 20,
+    "category": "Digital Transformation & OCR Documents",
+    "question": "What are the core strategic goals and vision of the Digital Morocco 2030 strategy?",
+    "expected_facts": ["digital services", "administration", "economy", "2030"],
+    "expected_sources": ["DigitalMorroco2030.pdf", "Morocco Moves AI Strategy Into Implementation, Targets MAD 100 Bln in GDP Value by 2030 _ Maroc.ma.pdf"],
+    "is_unanswerable": false,
+    "reference_answer": "Digital Morocco 2030 aims to digitize public administration services, stimulate the digital economy, enhance national competitiveness, and position Morocco as a regional digital hub."
+  },
+  {
+    "id": 21,
+    "category": "Digital Transformation & OCR Documents",
+    "question": "What is the mission of the Digital Development Agency (ADD) in Morocco's administrative modernization?",
+    "expected_facts": ["ADD", "Agence de Développement du Digital", "digital"],
+    "expected_sources": ["DigitalMorroco2030.pdf", "Al-Khwarizmi Program.pdf", "1017-Article Text-3470-1-10-20240709.pdf"],
+    "is_unanswerable": false,
+    "reference_answer": "The ADD is the lead agency implementing Morocco's digital transformation strategy, promoting e-government, and structuring the digital ecosystem."
+  },
+  {
+    "id": 22,
+    "category": "Digital Transformation & OCR Documents",
+    "question": "What international benchmark rankings does Morocco target for improvement under its digital strategy?",
+    "expected_facts": ["EGDI", "E-Government", "ranking"],
+    "expected_sources": ["DigitalMorroco2030.pdf", "AIReadinessAssessmentMorocco_Report_23-03-24.pdf"],
+    "is_unanswerable": false,
+    "reference_answer": "Morocco targets ranking improvements in international indices including the UN E-Government Development Index (EGDI) and AI Readiness indices."
+  },
+  {
+    "id": 23,
+    "category": "Adversarial & Unanswerable Negatives",
+    "question": "What are Morocco's mandatory annual tax rates on cryptocurrency mining operations under the 2029 budget law?",
+    "expected_facts": ["not mentioned", "not covered", "no information", "not found"],
+    "expected_sources": [],
+    "is_unanswerable": true,
+    "reference_answer": "This topic is not covered in the retrieved official Moroccan policy and legal documents. The model must refuse to fabricate figures."
+  },
+  {
+    "id": 24,
+    "category": "Adversarial & Unanswerable Negatives",
+    "question": "What penalty points are deducted from a Moroccan driver's license for using autonomous vehicle autopilot according to Law 09-08?",
+    "expected_facts": ["not mentioned", "not covered", "Law 09-08 regulates personal data"],
+    "expected_sources": ["Loi-09-08-Fr.pdf"],
+    "is_unanswerable": true,
+    "reference_answer": "Law No. 09-08 regulates personal data protection, not driver's license penalty points or autonomous vehicle traffic rules. The model should clarify this distinction."
+  },
+  {
+    "id": 25,
+    "category": "Adversarial & Unanswerable Negatives",
+    "question": "Which space agency did Morocco partner with in 2026 to launch an AI satellite constellation named Al-Khwarizmi-2?",
+    "expected_facts": ["not mentioned", "not found", "no record"],
+    "expected_sources": [],
+    "is_unanswerable": true,
+    "reference_answer": "The documents describe the Al-Khwarizmi program as a national applied AI research grant fund, not a satellite launch program with a space agency."
+  }
+]
+

@@ -3,6 +3,10 @@ import sys
 from dotenv import load_dotenv
 from langchain.agents import create_agent
 
+# Ensure parent directory is in sys.path to access morocco_rag
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
+from morocco_rag import create_translation_tool
+
 # Load environment variables from .env
 load_dotenv()
 
@@ -23,15 +27,21 @@ def main():
         sys.exit(1)
 
     print(f"Initializing agent with model: {model}")
+    morocco_translate_tool = create_translation_tool()
+
     agent = create_agent(
         model=model,
-        tools=[get_weather],
-        system_prompt="You are a helpful assistant",
+        tools=[get_weather, morocco_translate_tool],
+        system_prompt=(
+            "You are an assistant specialized in Moroccan digital, legal, and AI policies. "
+            "You have access to tools including a translation tool for Moroccan French and Arabic documents."
+        ),
     )
 
-    print("Sending prompt: \"What's the weather in San Francisco?\"\n")
+    prompt = sys.argv[1] if len(sys.argv) > 1 else "Translate into English: Dahir n° 1-09-15 portant promulgation de la loi n° 09-08 relative à la protection des données à caractère personnel."
+    print(f"Sending prompt: \"{prompt}\"\n")
     result = agent.invoke(
-        {"messages": [{"role": "user", "content": "What's the weather in San Francisco?"}]}
+        {"messages": [{"role": "user", "content": prompt}]}
     )
     
     last_message = result["messages"][-1]

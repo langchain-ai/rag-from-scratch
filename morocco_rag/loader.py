@@ -4,6 +4,8 @@ from typing import List, Dict, Any, Optional
 import pymupdf
 from langchain_core.documents import Document
 
+from .translator import DocumentTranslator, detect_language
+
 try:
     import Vision
     from Cocoa import NSURL
@@ -21,8 +23,8 @@ def run_apple_vision_ocr(pixmap, tmp_filename: str = "/tmp/rag_temp_ocr.png") ->
         request = Vision.VNRecognizeTextRequest.alloc().init()
         request.setRecognitionLevel_(Vision.VNRequestTextRecognitionLevelAccurate)
         request.setUsesLanguageCorrection_(True)
-        # Recognize English and French commonly used in Moroccan policy docs
-        request.setRecognitionLanguages_(["en-US", "fr-FR"])
+        # Recognize English, French, and Arabic commonly used in Moroccan policy docs
+        request.setRecognitionLanguages_(["en-US", "fr-FR", "ar-SA"])
 
         handler = Vision.VNImageRequestHandler.alloc().initWithURL_options_(nsurl, None)
         success = handler.performRequests_error_([request], None)
@@ -62,11 +64,21 @@ class MoroccoDocumentLoader:
     """
     High-precision loader for Morocco policy, legal, and strategy PDF documents.
     Extracts text per page and falls back to Apple Vision OCR for scanned pages.
+    Optionally translates French and Arabic documents into English using a translation tool.
     """
-    def __init__(self, directory: str = "Morroco", min_text_thresh: int = 60, enable_ocr: bool = True):
+    def __init__(
+        self,
+        directory: str = "Morroco",
+        min_text_thresh: int = 60,
+        enable_ocr: bool = True,
+        translate_to_english: bool = True,
+        translator: Optional[DocumentTranslator] = None,
+    ):
         self.directory = directory
         self.min_text_thresh = min_text_thresh
         self.enable_ocr = enable_ocr and HAS_VISION_OCR
+        self.translate_to_english = translate_to_english
+        self.translator = translator or (DocumentTranslator() if translate_to_english else None)
 
     def load_pdf(self, file_path: str) -> List[Document]:
         filename = os.path.basename(file_path)
@@ -92,15 +104,41 @@ class MoroccoDocumentLoader:
             if not cleaned:
                 continue
 
+            detected_lang = detect_language(cleaned)
+            content_to_use = cleaned
+            is_translated = False
+            original_content = None
+
+            # Translate French or Arabic document pages to English
+            if self.translate_to_english and self.translator and detected_lang in ("fr", "ar"):
+                try:
+                    translated_text, _ = self.translator.translate_text(
+                        cleaned,
+                        source_lang=detected_lang,
+                        target_lang="en"
+                    )
+                    if translated_text and translated_text.strip():
+                        original_content = cleaned
+                        content_to_use = translated_text
+                        is_translated = True
+                except Exception as e:
+                    print(f"Warning: Translation failed for {filename} p.{page_num}: {e}")
+
             metadata: Dict[str, Any] = {
                 "source": filename,
                 "file_path": file_path,
                 "page": page_num,
                 "total_pages": total_pages,
                 "is_ocr": is_ocr,
-                "char_count": len(cleaned),
+                "language": "en" if is_translated else detected_lang,
+                "original_language": detected_lang,
+                "is_translated": is_translated,
+                "char_count": len(content_to_use),
             }
-            documents.append(Document(page_content=cleaned, metadata=metadata))
+            if original_content:
+                metadata["original_content"] = original_content
+
+            documents.append(Document(page_content=content_to_use, metadata=metadata))
 
         doc.close()
         return documents

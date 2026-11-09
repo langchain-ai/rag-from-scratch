@@ -21,3 +21,7 @@ __pycache__/
 
 # Large notebook files (optional — uncomment if you want to exclude these too)
 # *.ipynb
+
+# Translation cache & batch exports
+.translation_cache.json
+Morroco_translated/

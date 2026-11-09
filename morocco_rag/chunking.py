@@ -57,10 +57,10 @@ class MultiRepresentationChunker:
                     child.metadata["parent_id"] = parent_id
                     child.metadata["child_index"] = c_idx
                     child.metadata["is_child"] = True
-                    # Preserve original metadata
-                    child.metadata["source"] = parent.metadata.get("source")
-                    child.metadata["page"] = parent.metadata.get("page")
-                    child.metadata["total_pages"] = parent.metadata.get("total_pages")
+                    # Preserve all parent metadata (source, page, language, is_translated, etc.)
+                    for k, v in parent.metadata.items():
+                        if k not in child.metadata:
+                            child.metadata[k] = v
                     child_docs.append(child)
 
         return parent_docs, child_docs, parent_store

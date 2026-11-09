@@ -9,19 +9,23 @@ from .chunking import MultiRepresentationChunker
 from .embeddings import get_embeddings
 from .hybrid_retriever import HybridRetriever
 from .reranker import CorrectiveReRanker
+from .translator import DocumentTranslator, create_translation_tool
+from .generator import QwenGenerator
 
 DEFAULT_PERSIST_DIR = os.path.join(os.path.dirname(__file__), "..", "morocco_vectorstore")
 
 class MoroccoRAGPipeline:
     """
     Unified RAG Pipeline for Morocco AI, Digital Strategy, and Legal Documents.
-    Prioritizes accurate document retrieval via:
+    Prioritizes accurate document retrieval and generation via:
       1. Dual-mode PDF extraction (PyMuPDF + Apple Vision OCR fallback)
-      2. Multi-representation parent-child chunking (Notebook 12)
-      3. Hybrid retrieval: Dense Semantic (Chroma) + Sparse Lexical (BM25)
-      4. Reciprocal Rank Fusion (RRF k=60)
-      5. Parent Context resolution (Notebook 12)
-      6. Corrective RAG (CRAG) document relevance grading (Notebook 16)
+      2. Automated translation of Arabic & French documents to English via DocumentTranslator
+      3. Multi-representation parent-child chunking (Notebook 12)
+      4. Hybrid retrieval: Dense Semantic (Chroma) + Sparse Lexical (BM25)
+      5. Reciprocal Rank Fusion (RRF k=60)
+      6. Parent Context resolution (Notebook 12)
+      7. Corrective RAG (CRAG) document relevance grading (Notebook 16)
+      8. End-to-End Grounded Generation powered by Qwen3-8b
     """
     def __init__(
         self,
@@ -29,12 +33,25 @@ class MoroccoRAGPipeline:
         persist_dir: str = DEFAULT_PERSIST_DIR,
         collection_name: str = "morocco_docs",
         embedding_provider: Optional[str] = None,
+        translate_documents: bool = True,
+        translator: Optional[DocumentTranslator] = None,
+        qwen_model: str = "qwen3-8b",
+        qwen_base_url: Optional[str] = None,
+        qwen_api_key: Optional[str] = None,
+        generator: Optional[QwenGenerator] = None,
     ):
         self.docs_dir = docs_dir
         self.persist_dir = os.path.abspath(persist_dir)
         self.collection_name = collection_name
         self.embeddings = get_embeddings(embedding_provider)
         self.reranker = CorrectiveReRanker()
+        self.translate_documents = translate_documents
+        self.translator = translator or (DocumentTranslator() if translate_documents else None)
+        self.generator = generator or QwenGenerator(
+            model=qwen_model,
+            base_url=qwen_base_url,
+            api_key=qwen_api_key,
+        )
         self.vectorstore: Optional[Chroma] = None
         self.hybrid_retriever: Optional[HybridRetriever] = None
         self.parent_store: Dict[str, Document] = {}
@@ -77,8 +94,12 @@ class MoroccoRAGPipeline:
             return
 
         print("=== Starting Full Indexing of Morocco Documents ===")
-        # 1. Load documents
-        loader = MoroccoDocumentLoader(directory=self.docs_dir)
+        # 1. Load documents (with automated translation for Arabic & French)
+        loader = MoroccoDocumentLoader(
+            directory=self.docs_dir,
+            translate_to_english=self.translate_documents,
+            translator=self.translator
+        )
         raw_documents = loader.load_all(max_docs=max_docs)
 
         # 2. Chunk documents into parent-child hierarchy
@@ -185,3 +206,50 @@ class MoroccoRAGPipeline:
             return pipeline.format_context_for_generation(query, top_k=5)
 
         return search_morocco_documents
+
+    def as_translation_tool(self):
+        """Returns a LangChain tool for translating Moroccan French or Arabic documents."""
+        return create_translation_tool(self.translator)
+
+    def generate(
+        self,
+        query: str,
+        top_k: int = 5,
+        stream: bool = False
+    ) -> Dict[str, Any]:
+        """
+        Executes end-to-end RAG with Qwen3-8b generation:
+        1. Retrieves verified documents with hybrid search + CRAG.
+        2. Formats retrieved passages into citation-grounded context.
+        3. Calls Qwen3-8b to generate an authoritative answer citing sources.
+        """
+        retrieved_items = self.retrieve(query, top_k=top_k)
+        formatted_context = self.format_context_for_generation(query, top_k=top_k)
+        generated_answer = self.generator.generate(
+            query=query,
+            formatted_context=formatted_context,
+            stream=stream
+        )
+
+        return {
+            "query": query,
+            "answer": generated_answer,
+            "citations": retrieved_items,
+            "formatted_context": formatted_context,
+            "model": self.generator.model,
+        }
+
+    def answer(self, query: str, top_k: int = 5, stream: bool = True) -> str:
+        """
+        Convenience method to retrieve and generate answer, streaming output to console.
+        """
+        result = self.generate(query=query, top_k=top_k, stream=stream)
+        if stream and hasattr(result["answer"], "__iter__") and not isinstance(result["answer"], str):
+            full_text = []
+            for token in result["answer"]:
+                print(token, end="", flush=True)
+                full_text.append(token)
+            print()
+            return "".join(full_text)
+        else:
+            return result["answer"]
